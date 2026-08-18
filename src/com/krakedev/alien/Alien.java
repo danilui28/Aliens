@@ -88,5 +88,24 @@ public class Alien {
 		}
 	}
 	
+	public boolean agregarOjos(int cantidad) {
+	    int maximoOjos;
+	    
+		if (tamanio >= 5 & tamanio <= 10) {
+			maximoOjos = 3;
+		} else if (tamanio > 10 && tamanio <= 20) {
+			maximoOjos = 5;
+		} else {
+			maximoOjos = 7;
+		}
+		
+	    if (numeroOjos + cantidad <= maximoOjos) {
+	        numeroOjos += cantidad;
+	        return true;
+	    }
+
+	    return false;
+	}
+	
 	
 }
