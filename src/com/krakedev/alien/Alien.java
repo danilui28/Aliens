@@ -66,5 +66,27 @@ public class Alien {
 		System.out.println("Precio por el Cuerpo: " + precioCuerpo);
 	}
 	
+	public boolean agregarBrazos(int cantidad) {
+		int numeroExtremidades;
+		numeroExtremidades = numeroBrazos + numeroPies + cantidad;
+		if (numeroExtremidades <= 10) {
+			numeroBrazos = numeroBrazos + cantidad;
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	public boolean agregarPiernas(int cantidad) {
+		int numeroExtremidades;
+		numeroExtremidades = numeroBrazos + numeroPies + cantidad;
+		if (numeroExtremidades <= 10) {
+			numeroPies = numeroPies + cantidad;
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
 	
 }
