@@ -10,6 +10,7 @@ public class Alien {
 	private double precioExtremidad;
 	private double precioOjo;
 	private double precioCuerpo;
+	private double precioTotal = 0;
 	
 	public Alien(int tamanio, String color) {
 		if (tamanio >= 5 & tamanio <= 30) {
@@ -55,15 +56,20 @@ public class Alien {
 		return precioCuerpo;
 	}
 	
+	public double getPrecioTotal() {
+	    return precioTotal;
+	}
+	
 	public void imprimir() {
 		System.out.println("Tamaño: " + tamanio + "cm");
 		System.out.println("Color: " + color);
 		System.out.println("Cantidad de Ojos: " + numeroOjos);
 		System.out.println("Cantidad de Brazos: " + numeroBrazos);
 		System.out.println("Cantidad de Pies: " + numeroPies);
-		System.out.println("Precio por Extremidad: " + precioExtremidad);
-		System.out.println("Precio por Ojo: " + precioOjo);
-		System.out.println("Precio por el Cuerpo: " + precioCuerpo);
+		System.out.println("Precio por Extremidad: $" + precioExtremidad);
+		System.out.println("Precio por Ojo: $" + precioOjo);
+		System.out.println("Precio por el Cuerpo: $" + precioCuerpo);
+		System.out.println("Precio Total: $" + precioTotal);
 	}
 	
 	public boolean agregarBrazos(int cantidad) {
@@ -71,6 +77,7 @@ public class Alien {
 		numeroExtremidades = numeroBrazos + numeroPies + cantidad;
 		if (numeroExtremidades <= 10) {
 			numeroBrazos = numeroBrazos + cantidad;
+	        calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -82,6 +89,7 @@ public class Alien {
 		numeroExtremidades = numeroBrazos + numeroPies + cantidad;
 		if (numeroExtremidades <= 10) {
 			numeroPies = numeroPies + cantidad;
+	        calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -100,11 +108,20 @@ public class Alien {
 		}
 		
 	    if (numeroOjos + cantidad <= maximoOjos) {
-	        numeroOjos += cantidad;
+	        numeroOjos = numeroOjos + cantidad;
+	        calcularPrecioTotal();
 	        return true;
 	    }
 
 	    return false;
+	}
+	
+	public void calcularPrecioTotal() {
+	    int totalExtremidades = numeroBrazos + numeroPies;
+
+	    precioTotal = precioCuerpo
+	            + (totalExtremidades * precioExtremidad)
+	            + (numeroOjos * precioOjo);
 	}
 	
 	

@@ -6,7 +6,6 @@ public class TestConstructores {
 
 	public static void main(String[] args) {
 		
-		boolean resultado;
 		Alien marciano1 = new Alien(35, "rojo");
 		Alien marciano2 = new Alien(8, "azul");
 		Alien marciano3 = new Alien(13, "verde");
