@@ -30,7 +30,7 @@ public class TestConstructores {
         System.out.println();
         
         System.out.println("=== CASO LIMITE ===");
-        boolean resultado2 = marciano2.agregarPies(12);
+        boolean resultado2 = marciano2.agregarPiernas(12);
         marciano2.imprimir();
         System.out.println("¿Se agregaron los pies? " + resultado2);
         
@@ -38,7 +38,7 @@ public class TestConstructores {
         
         System.out.println("=== CASO COMBINADO ===");
         boolean resultado3 = marciano3.agregarBrazos(6);
-        boolean resultado4 = marciano3.agregarPies(4);
+        boolean resultado4 = marciano3.agregarPiernas(4);
         marciano3.imprimir();
         System.out.println("¿Se agregaron los brazos? " + resultado3);
         System.out.println("¿Se agregaron los pies? " + resultado4);
